@@ -5,7 +5,6 @@ import Link from "next/link";
 import { RotateCw, Menu, User } from "lucide-react";
 import { useFinancial } from "@/context/FinancialContext";
 import { BrandLogo } from "../ui/BrandLogo";
-import { NotificationBell } from "../layout/NotificationBell";
 
 export const MountainHero: React.FC = () => {
   const { refreshData, loading, setIsMobileMenuOpen, usuario } = useFinancial();
@@ -94,10 +93,7 @@ export const MountainHero: React.FC = () => {
         <div className="flex items-center justify-between pb-2 sm:pb-3.5 mb-2 sm:mb-3 border-b border-blue-900/30">
           <BrandLogo />
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            {/* Campana de Notificaciones en móvil */}
-            <NotificationBell />
-
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Pastilla "Actualizado hoy" compacta en móvil al lado del avatar */}
             <button
               onClick={() => refreshData()}
