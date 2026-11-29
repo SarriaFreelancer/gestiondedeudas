@@ -11,6 +11,8 @@ const COOKIE_NAME = "mlf_auth_session";
 // Rutas públicas que no requieren autenticación
 const PUBLIC_PATHS = [
   "/login",
+  "/terminos",
+  "/cookies",
   "/api/auth/login",
   "/api/auth/register",
   "/api/auth/recuperar",

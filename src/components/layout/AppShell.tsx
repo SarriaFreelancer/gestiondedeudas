@@ -8,6 +8,8 @@ import { BottomNav } from "./BottomNav";
 import { PaymentModal } from "../installments/PaymentModal";
 import { AbonoModal } from "../payments/AbonoModal";
 import { useFinancial } from "@/context/FinancialContext";
+import { SessionTimeoutTracker } from "../auth/SessionTimeoutTracker";
+import { CookieBanner } from "../common/CookieBanner";
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
@@ -15,11 +17,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   // Si estamos en la página de Login, renderizar 100% limpia afuera del dashboard (sin Sidebar, Header ni BottomNav)
   if (pathname === "/login") {
-    return <div className="min-h-screen w-full bg-[#070D1A] overflow-x-hidden">{children}</div>;
+    return (
+      <div className="min-h-screen w-full bg-[#070D1A] overflow-x-hidden">
+        {children}
+        <CookieBanner />
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-[#070D1A] text-slate-100 flex flex-col justify-between">
+      {/* Tracker de inactividad de sesión (30 minutos) */}
+      <SessionTimeoutTracker />
+
+      {/* Banner de consentimiento de cookies y privacidad */}
+      <CookieBanner />
       {/* Sidebar Desktop fijo a la izquierda (en móvil y tablet abre como drawer overlay si isMobileMenuOpen es true) */}
       <Sidebar
         isOpenMobile={isMobileMenuOpen}

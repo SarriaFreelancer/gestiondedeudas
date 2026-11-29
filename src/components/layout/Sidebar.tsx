@@ -15,11 +15,12 @@ import {
   User,
   Coins,
   X,
+  Users,
 } from "lucide-react";
 import { BrandLogo } from "../ui/BrandLogo";
 import { useFinancial } from "@/context/FinancialContext";
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { href: "/", label: "Dashboard Deudas", icon: LayoutDashboard },
   { href: "/presupuesto", label: "Presupuesto & Salario", icon: Coins },
   { href: "/deudas", label: "Gestión de Deudas", icon: WalletCards },
@@ -35,7 +36,16 @@ export const Sidebar: React.FC<{ isOpenMobile?: boolean; onCloseMobile?: () => v
   onCloseMobile,
 }) => {
   const pathname = usePathname();
-  const { isMobileMenuOpen, setIsMobileMenuOpen } = useFinancial();
+  const { isMobileMenuOpen, setIsMobileMenuOpen, usuario } = useFinancial();
+
+  // Si es el superadministrador, inyectar el acceso al módulo de usuarios
+  const isSuperAdmin = usuario?.email === "davidjuanmontano7@gmail.com";
+  const navItems = isSuperAdmin
+    ? [
+        ...BASE_NAV_ITEMS,
+        { href: "/admin/usuarios", label: "Panel SuperAdmin", icon: Users },
+      ]
+    : BASE_NAV_ITEMS;
 
   // Se abre si viene por prop o por el contexto global de la aplicación
   const isDrawerOpen = isOpenMobile || isMobileMenuOpen;
@@ -72,7 +82,7 @@ export const Sidebar: React.FC<{ isOpenMobile?: boolean; onCloseMobile?: () => v
 
         {/* NAVEGACIÓN */}
         <nav className="space-y-1.5">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
             return (

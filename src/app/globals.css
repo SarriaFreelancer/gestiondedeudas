@@ -85,3 +85,21 @@ body {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
 }
 
+/* Evitar cuadros blancos, outlines o tap-highlights en gráficos SVG de Recharts en móviles y desktop */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.recharts-surface,
+.recharts-pie,
+.recharts-sector,
+.recharts-wrapper,
+svg,
+svg:focus,
+path,
+path:focus {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  user-select: none;
+}
+

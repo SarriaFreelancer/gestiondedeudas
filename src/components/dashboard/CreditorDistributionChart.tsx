@@ -97,9 +97,11 @@ export const CreditorDistributionChart: React.FC<CreditorDistributionProps> = ({
                   innerRadius="55%"
                   outerRadius="85%"
                   paddingAngle={2}
+                  style={{ outline: "none" }}
+                  tabIndex={-1}
                 >
                   {dataActiva.map((entry) => (
-                    <Cell key={entry.id} fill={entry.colorAlineado} stroke="#091122" strokeWidth={2} />
+                    <Cell key={entry.id} fill={entry.colorAlineado} stroke="#091122" strokeWidth={2} style={{ outline: "none" }} tabIndex={-1} />
                   ))}
                 </Pie>
               </PieChart>

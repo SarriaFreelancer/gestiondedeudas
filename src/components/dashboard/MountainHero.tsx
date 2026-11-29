@@ -5,10 +5,11 @@ import Link from "next/link";
 import { RotateCw, Menu, User } from "lucide-react";
 import { useFinancial } from "@/context/FinancialContext";
 import { BrandLogo } from "../ui/BrandLogo";
+import { NotificationBell } from "../layout/NotificationBell";
 
 export const MountainHero: React.FC = () => {
   const { refreshData, loading, setIsMobileMenuOpen, usuario } = useFinancial();
-  const [timeStr, setTimeStr] = useState("9:41 a.m.");
+  const [timeStr, setTimeStr] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
@@ -17,11 +18,14 @@ export const MountainHero: React.FC = () => {
         now.toLocaleTimeString("es-CO", {
           hour: "numeric",
           minute: "2-digit",
+          second: "2-digit",
           hour12: true,
         })
       );
     };
     updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   // Obtener primer nombre del usuario logueado (por ejemplo, "David")
@@ -90,7 +94,10 @@ export const MountainHero: React.FC = () => {
         <div className="flex items-center justify-between pb-2 sm:pb-3.5 mb-2 sm:mb-3 border-b border-blue-900/30">
           <BrandLogo />
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            {/* Campana de Notificaciones en móvil */}
+            <NotificationBell />
+
             {/* Pastilla "Actualizado hoy" compacta en móvil al lado del avatar */}
             <button
               onClick={() => refreshData()}

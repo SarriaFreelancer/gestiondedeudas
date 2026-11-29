@@ -17,7 +17,7 @@ export async function createSessionToken(payload: SessionPayload): Promise<strin
   return await new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("30d")
+    .setExpirationTime("2h") // Sesión con vencimiento de 2 horas
     .sign(SECRET);
 }
 
@@ -44,7 +44,7 @@ export async function setAuthCookie(token: string) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 30, // 30 días
+    maxAge: 60 * 60 * 2, // 2 horas (vence automáticamente)
   });
 }
 

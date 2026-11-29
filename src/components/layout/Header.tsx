@@ -3,6 +3,7 @@
 import React from "react";
 import { RefreshCw, Database } from "lucide-react";
 import { useFinancial } from "@/context/FinancialContext";
+import { NotificationBell } from "./NotificationBell";
 
 export const Header: React.FC<{ onToggleMobile?: () => void }> = () => {
   const { loading, refreshData } = useFinancial();
@@ -22,6 +23,9 @@ export const Header: React.FC<{ onToggleMobile?: () => void }> = () => {
       </div>
 
       <div className="flex items-center gap-3">
+        {/* Campana de Notificaciones de Cuotas y Mora */}
+        <NotificationBell />
+
         <button
           onClick={() => refreshData()}
           disabled={loading}

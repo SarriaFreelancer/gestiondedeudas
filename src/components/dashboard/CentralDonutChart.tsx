@@ -87,9 +87,12 @@ export const CentralDonutChart: React.FC<CentralDonutChartProps> = ({
                   stroke="#091122"
                   strokeWidth={3}
                   animationDuration={1000}
+                  isAnimationActive={true}
+                  tabIndex={-1}
+                  style={{ outline: "none" }}
                 >
                   {displayData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
+                    <Cell key={`cell-${index}`} fill={entry.color} style={{ outline: "none" }} tabIndex={-1} />
                   ))}
                 </Pie>
               </PieChart>
