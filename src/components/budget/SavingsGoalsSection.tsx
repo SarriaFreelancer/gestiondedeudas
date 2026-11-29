@@ -12,6 +12,7 @@ import {
   Building2,
   Calendar,
   Send,
+  Edit3,
 } from "lucide-react";
 
 export const SavingsGoalsSection: React.FC = () => {
@@ -20,6 +21,8 @@ export const SavingsGoalsSection: React.FC = () => {
     totalAhorradoMetas,
     setIsCreateGoalModalOpen,
     setIsTransferModalOpen,
+    setSelectedGoalForEdit,
+    setIsEditGoalModalOpen,
     summary,
   } = useBudget();
 
@@ -147,15 +150,28 @@ export const SavingsGoalsSection: React.FC = () => {
                       </span>
                     </div>
 
-                    {completada ? (
-                      <span className="p-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                        <CheckCircle2 className="w-4 h-4" />
-                      </span>
-                    ) : (
-                      <span className="text-xs font-black text-emerald-400">
-                        {formatPercentage(m.porcentajeCumplimiento, 0)}
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => {
+                          setSelectedGoalForEdit(m);
+                          setIsEditGoalModalOpen(true);
+                        }}
+                        className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+                        title="Editar meta"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                      </button>
+
+                      {completada ? (
+                        <span className="p-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </span>
+                      ) : (
+                        <span className="text-xs font-black text-emerald-400">
+                          {formatPercentage(m.porcentajeCumplimiento, 0)}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {/* Barra de Progreso */}

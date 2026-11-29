@@ -15,6 +15,7 @@ import { AddExpenseModal } from "./AddExpenseModal";
 import { PayExpenseModal } from "./PayExpenseModal";
 import { TransferSurplusModal } from "./TransferSurplusModal";
 import { CreateGoalModal } from "./CreateGoalModal";
+import { EditGoalModal } from "./EditGoalModal";
 import { Loader2, Coins, Edit3, Plus, TrendingUp } from "lucide-react";
 import { formatCOP } from "@/lib/formatters";
 
@@ -187,6 +188,7 @@ export const BudgetDashboardView: React.FC = () => {
       <PayExpenseModal />
       <TransferSurplusModal />
       <CreateGoalModal />
+      <EditGoalModal />
     </div>
   );
 };

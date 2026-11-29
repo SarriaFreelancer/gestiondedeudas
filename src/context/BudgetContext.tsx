@@ -36,6 +36,10 @@ interface BudgetContextType {
   setIsTransferModalOpen: (open: boolean) => void;
   isCreateGoalModalOpen: boolean;
   setIsCreateGoalModalOpen: (open: boolean) => void;
+  isEditGoalModalOpen: boolean;
+  setIsEditGoalModalOpen: (open: boolean) => void;
+  selectedGoalForEdit: any | null;
+  setSelectedGoalForEdit: (goal: any | null) => void;
 }
 
 const BudgetContext = createContext<BudgetContextType | undefined>(undefined);
@@ -65,6 +69,8 @@ export const BudgetProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [selectedExpenseForPayment, setSelectedExpenseForPayment] = useState<any | null>(null);
   const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
   const [isCreateGoalModalOpen, setIsCreateGoalModalOpen] = useState(false);
+  const [isEditGoalModalOpen, setIsEditGoalModalOpen] = useState(false);
+  const [selectedGoalForEdit, setSelectedGoalForEdit] = useState<any | null>(null);
 
   const refreshMetas = useCallback(async () => {
     try {
@@ -148,6 +154,10 @@ export const BudgetProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setIsTransferModalOpen,
         isCreateGoalModalOpen,
         setIsCreateGoalModalOpen,
+        isEditGoalModalOpen,
+        setIsEditGoalModalOpen,
+        selectedGoalForEdit,
+        setSelectedGoalForEdit,
       }}
     >
       {children}
