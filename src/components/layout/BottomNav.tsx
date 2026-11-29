@@ -18,6 +18,7 @@ import {
   Coins,
   Receipt,
   ArrowRight,
+  Grid,
 } from "lucide-react";
 import { useFinancial } from "@/context/FinancialContext";
 import { useBudget } from "@/context/BudgetContext";
@@ -156,6 +157,22 @@ export const BottomNav: React.FC = () => {
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            <Link
+              href="/modulos"
+              onClick={() => setIsMoreOpen(false)}
+              className="flex items-center gap-3 p-3 rounded-2xl bg-blue-600/15 border border-blue-500/30 text-white text-xs font-bold transition-all shadow-md"
+            >
+              <div className="p-2 rounded-xl bg-blue-500/20 text-blue-400">
+                <Grid className="w-4 h-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-blue-300">Ver Todos en Cuadrícula (3x3)</span>
+                <span className="text-[10px] text-slate-400 font-normal">
+                  Pantalla completa con todos los módulos
+                </span>
+              </div>
+            </Link>
 
             <Link
               href="/reportes"

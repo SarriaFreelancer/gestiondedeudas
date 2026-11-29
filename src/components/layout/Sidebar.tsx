@@ -16,12 +16,14 @@ import {
   Coins,
   X,
   Users,
+  Grid,
 } from "lucide-react";
 import { BrandLogo } from "../ui/BrandLogo";
 import { useFinancial } from "@/context/FinancialContext";
 
 const BASE_NAV_ITEMS = [
   { href: "/", label: "Dashboard Deudas", icon: LayoutDashboard },
+  { href: "/modulos", label: "Centro de Módulos (Grid)", icon: Grid },
   { href: "/presupuesto", label: "Presupuesto & Salario", icon: Coins },
   { href: "/deudas", label: "Gestión de Deudas", icon: WalletCards },
   { href: "/cuotas", label: "Cuotas & Checklist", icon: CheckSquare },
