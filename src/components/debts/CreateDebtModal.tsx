@@ -17,6 +17,10 @@ export const CreateDebtModal: React.FC<{ isOpen: boolean; onClose: () => void }>
   const [cuotasTotales, setCuotasTotales] = useState<number>(12);
   const [valorCuotaMensual, setValorCuotaMensual] = useState<number>(0);
   const [diaVencimiento, setDiaVencimiento] = useState<number>(5);
+  const [fechaPrimerPago, setFechaPrimerPago] = useState<string>("");
+  const [cuotasPagadasIniciales, setCuotasPagadasIniciales] = useState<number>(0);
+  const [cuotasEnMoraIniciales, setCuotasEnMoraIniciales] = useState<number>(0);
+  const [modoAvanzado, setModoAvanzado] = useState<boolean>(false);
   const [observaciones, setObservaciones] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +44,9 @@ export const CreateDebtModal: React.FC<{ isOpen: boolean; onClose: () => void }>
           cuotasTotales: tieneCuotas ? Number(cuotasTotales) : 0,
           valorCuotaMensual: tieneCuotas ? Number(valorCuotaMensual) : 0,
           diaVencimiento: Number(diaVencimiento),
+          fechaPrimerPago: fechaPrimerPago || undefined,
+          cuotasPagadasIniciales: Number(cuotasPagadasIniciales) || 0,
+          cuotasEnMoraIniciales: Number(cuotasEnMoraIniciales) || 0,
           observaciones: observaciones.trim() || undefined,
         }),
       });
@@ -143,47 +150,138 @@ export const CreateDebtModal: React.FC<{ isOpen: boolean; onClose: () => void }>
           </div>
 
           {tieneCuotas && (
-            <div className="grid grid-cols-3 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Cuotas Totales
-                </label>
-                <input
-                  type="number"
-                  value={cuotasTotales || ""}
-                  onChange={(e) => setCuotasTotales(Number(e.target.value))}
-                  min={1}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
-                />
+            <>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Cuotas Totales
+                  </label>
+                  <input
+                    type="number"
+                    value={cuotasTotales || ""}
+                    onChange={(e) => setCuotasTotales(Number(e.target.value))}
+                    min={1}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Valor Cuota Mensual
+                  </label>
+                  <input
+                    type="number"
+                    value={valorCuotaMensual || ""}
+                    onChange={(e) => setValorCuotaMensual(Number(e.target.value))}
+                    min={0}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500 font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Día de Pago (1-31)
+                  </label>
+                  <input
+                    type="number"
+                    value={diaVencimiento || ""}
+                    onChange={(e) => setDiaVencimiento(Number(e.target.value))}
+                    min={1}
+                    max={31}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Valor Cuota Mensual
-                </label>
-                <input
-                  type="number"
-                  value={valorCuotaMensual || ""}
-                  onChange={(e) => setValorCuotaMensual(Number(e.target.value))}
-                  min={0}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
-                />
-              </div>
+              {/* SECCIÓN INTELIGENTE: FECHA DE INICIO & ESTADO DE MORA */}
+              <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm">🗓️</span>
+                    <label className="text-xs font-bold text-white">
+                      Fecha de Primer Pago / Inicio
+                    </label>
+                  </div>
+                  <span className="text-[10px] text-blue-400 font-medium">
+                    (Calcula mora automático)
+                  </span>
+                </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Día de Pago (1-31)
-                </label>
-                <input
-                  type="number"
-                  value={diaVencimiento || ""}
-                  onChange={(e) => setDiaVencimiento(Number(e.target.value))}
-                  min={1}
-                  max={31}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
-                />
+                <div>
+                  <input
+                    type="date"
+                    value={fechaPrimerPago}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setFechaPrimerPago(val);
+                      // Cálculo automático de cuotas vencidas si es en el pasado
+                      if (val) {
+                        const [y, m, d] = val.split("-").map(Number);
+                        const fechaInicio = new Date(y, m - 1, d || diaVencimiento);
+                        const hoy = new Date();
+                        const hoyCorte = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+                        let vencidas = 0;
+                        for (let i = 0; i < cuotasTotales; i++) {
+                          const fV = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth() + i, diaVencimiento);
+                          if (fV < hoyCorte) {
+                            vencidas++;
+                          }
+                        }
+                        if (vencidas > 0 && cuotasEnMoraIniciales === 0) {
+                          setCuotasEnMoraIniciales(vencidas);
+                        }
+                      }
+                    }}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    Si el crédito comenzó hace meses, selecciona la fecha de la primera cuota y el sistema calculará automáticamente cuáles están en mora.
+                  </p>
+                </div>
+
+                {/* Ajustes manuales asistidos */}
+                <div className="pt-2 border-t border-slate-800/80">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        Cuotas ya pagadas antes:
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={cuotasTotales}
+                        value={cuotasPagadasIniciales}
+                        onChange={(e) => setCuotasPagadasIniciales(Number(e.target.value))}
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-blue-500 font-mono"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold text-red-300 mb-1">
+                        Cuotas en mora hoy:
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={cuotasTotales}
+                        value={cuotasEnMoraIniciales}
+                        onChange={(e) => setCuotasEnMoraIniciales(Number(e.target.value))}
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-red-500/40 text-red-300 text-xs focus:outline-none focus:border-red-500 font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  {cuotasEnMoraIniciales > 0 && valorCuotaMensual > 0 && (
+                    <div className="mt-2 p-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-300 text-[11px] font-semibold flex items-center justify-between">
+                      <span>⚠️ Alerta de Mora:</span>
+                      <span className="font-mono font-bold">
+                        {cuotasEnMoraIniciales} cuotas = ${(cuotasEnMoraIniciales * valorCuotaMensual).toLocaleString("es-CO")} COP
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </>
           )}
 
           <div>

@@ -34,6 +34,9 @@ export const crearDeudaSchema = z.object({
   cuotasTotales: z.number().int().min(0).default(0),
   diaVencimiento: z.number().int().min(1).max(31).default(5),
   tieneCuotas: z.boolean().default(true),
+  fechaPrimerPago: z.string().optional().nullable(),
+  cuotasPagadasIniciales: z.number().int().min(0).default(0),
+  cuotasEnMoraIniciales: z.number().int().min(0).default(0),
   observaciones: z.string().optional(),
 });
 
