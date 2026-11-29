@@ -82,16 +82,13 @@ export default function DashboardPage() {
             cuotasMensualesActivas={cuotasMensualesActivas || 81}
           />
 
-          {/* GRÁFICO CIRCULAR DONUT PROTAGÓNICO */}
+          {/* GRÁFICO CIRCULAR DONUT PROTAGÓNICO CON PROGRESO INTEGRADO */}
           <CentralDonutChart
             saldoPendiente={saldoPendiente}
             totalPagado={totalPagado}
             deudaTotalInicial={deudaTotalInicial}
             progresoPorcentaje={progresoPorcentaje}
           />
-
-          {/* BARRA DE PROGRESO GENERAL CON TROFEO */}
-          <ProgressBar progresoPorcentaje={progresoPorcentaje} />
 
           {/* DISTRIBUCIÓN DE TU DEUDA (MINI DONUT + LISTA) */}
           <CreditorDistributionChart

@@ -133,33 +133,53 @@ export const CentralDonutChart: React.FC<CentralDonutChartProps> = ({
           </div>
         </div>
 
-        {/* LADO DERECHO: LEYENDA DETALLADA */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-col justify-center gap-3 sm:gap-5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
-          {/* Item Pagado Verde */}
-          <div className="flex items-start gap-2.5 sm:gap-3 p-2 sm:p-0 rounded-xl bg-slate-900/40 sm:bg-transparent">
-            <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#00E676] shadow-sm shadow-[#00E676]/60 mt-1 flex-shrink-0" />
-            <div className="flex flex-col min-w-0">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-300">Pagado</span>
-              <span className="text-xs sm:text-base md:text-lg font-black text-white truncate">
-                {formatCOP(totalPagado)}
-              </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-400">
-                ({formatPercentage(progresoPorcentaje, 1)})
-              </span>
+        {/* LADO DERECHO: LEYENDA DETALLADA & BARRA DE PROGRESO INTEGRADA */}
+        <div className="flex flex-col justify-center gap-3.5 sm:gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60 min-w-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-col gap-2.5 sm:gap-4">
+            {/* Item Pagado Verde */}
+            <div className="flex items-start gap-2.5 p-2 sm:p-2.5 rounded-xl bg-slate-900/40 border border-slate-800/40">
+              <div className="w-3 h-3 rounded-full bg-[#00E676] shadow-sm shadow-[#00E676]/60 mt-1 flex-shrink-0" />
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] sm:text-xs font-semibold text-slate-300">Pagado</span>
+                <span className="text-xs sm:text-base font-black text-white font-mono truncate">
+                  {formatCOP(totalPagado)}
+                </span>
+                <span className="text-[10px] sm:text-xs font-bold text-emerald-400">
+                  {formatPercentage(progresoPorcentaje, 1)}
+                </span>
+              </div>
+            </div>
+
+            {/* Item Pendiente Naranja */}
+            <div className="flex items-start gap-2.5 p-2 sm:p-2.5 rounded-xl bg-slate-900/40 border border-slate-800/40">
+              <div className="w-3 h-3 rounded-full bg-[#FF5A26] shadow-sm shadow-[#FF5A26]/60 mt-1 flex-shrink-0" />
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] sm:text-xs font-semibold text-slate-300">Pendiente</span>
+                <span className="text-xs sm:text-base font-black text-white font-mono truncate">
+                  {formatCOP(saldoPendiente)}
+                </span>
+                <span className="text-[10px] sm:text-xs font-bold text-orange-400">
+                  {formatPercentage(porcentajePendiente, 1)}
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Item Pendiente Naranja */}
-          <div className="flex items-start gap-2.5 sm:gap-3 p-2 sm:p-0 rounded-xl bg-slate-900/40 sm:bg-transparent">
-            <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#FF5A26] shadow-sm shadow-[#FF5A26]/60 mt-1 flex-shrink-0" />
-            <div className="flex flex-col min-w-0">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-300">Pendiente</span>
-              <span className="text-xs sm:text-base md:text-lg font-black text-white truncate">
-                {formatCOP(saldoPendiente)}
+          {/* Barra de progreso integrada sin crear otra tarjeta externa */}
+          <div className="p-2.5 sm:p-3 rounded-xl bg-slate-900/60 border border-slate-800/60 space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                <span>🏆</span> Libertad Financiera
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-400">
-                ({formatPercentage(porcentajePendiente, 1)})
+              <span className="font-mono font-black text-emerald-400">
+                {formatPercentage(progresoPorcentaje, 1)}
               </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-[#00E676] to-teal-300 transition-all duration-1000 ease-out shadow-sm shadow-emerald-500/50"
+                style={{ width: `${Math.max(2, Math.min(100, progresoPorcentaje))}%` }}
+              />
             </div>
           </div>
         </div>
